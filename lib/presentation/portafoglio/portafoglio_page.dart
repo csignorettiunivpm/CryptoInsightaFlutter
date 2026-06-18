@@ -48,7 +48,7 @@ class Portafogliopage extends ConsumerWidget{
               const SizedBox(height: 24),
               OwnedAssetsList(listaAsset: state.assetsPosseduti, mappaPnlValoriAssets: state.pnlValoreAssets, mappaPnlPercentualiAssets: state.pnlPercentualeAssets,
                 onTapDeleteAsset: (Asset asset) async {
-                  showDialog(
+                  return await showDialog<bool>(
                     context: context,
                     barrierDismissible: false,
                     builder: (BuildContext contextDialog) {
@@ -78,7 +78,8 @@ class Portafogliopage extends ConsumerWidget{
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                             ),
                             onPressed: () async {
-                              Navigator.of(contextDialog).pop();
+                              //per ritornare il valore
+                              Navigator.of(contextDialog).pop(true);
                               await controller.eliminaAssetOnClick(asset);
 
                               ref.invalidate(portafoglioProvider);
